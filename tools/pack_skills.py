@@ -46,4 +46,5 @@ for sid, src in SKILLS.items():
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for rel in files:
             z.write(os.path.join(dst, rel), os.path.join(sid, rel))
+        z.write(os.path.join(HERE, 'LICENSE'), os.path.join(sid, 'LICENSE'))
     print(f'{sid}: {len(files)} files, {os.path.getsize(zpath) // 1024} KB')

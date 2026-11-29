@@ -3,6 +3,9 @@
 Skills for Claude Code that make videos, animations and pictures, and the site that shows them
 (by [Pimbo](https://pimbo.dev)).
 
+**Site: [skills.pimbo.dev](https://skills.pimbo.dev)**: see what each skill makes, download it, or copy a ready
+install prompt for Claude Code.
+
 | Skill | What it makes | Folder | Download |
 |---|---|---|---|
 | **toy-loops** | Seamless 3D loops in a paper-toy look, built in Python and rendered in Blender, animated with the classic principles (anticipation, squash and stretch, follow-through). Also web hero pictures and Claude eyes that follow the cursor. | [`skills/toy-loops`](skills/toy-loops) | [toy-loops.zip](public/downloads/toy-loops.zip) |
@@ -13,7 +16,8 @@ Skills for Claude Code that make videos, animations and pictures, and the site t
 ## Install a skill
 
 - **Claude app:** upload the `.zip` in your skills settings.
-- **Claude Code:** unzip it into `~/.claude/skills/`.
+- **Claude Code:** unzip it into `~/.claude/skills/`, or copy `skills/<name>` into `~/.claude/skills/<name>`. Keep
+  the whole folder: `SKILL.md` runs the code in its `kit/`.
 - **What each one needs:** read its `SKILL.md` (toy-loops needs Blender 5.2, ffmpeg and Python with numpy and Pillow; stage3d-shorts needs Node 22, Chrome and ffmpeg).
 
 ## The site
@@ -33,7 +37,7 @@ node server.mjs        # serves dist/ and stores sign-ups (PORT=3000, DATA_DIR=.
 |---|---|
 | Site name and links | `src/site.js` |
 | The skill list | `src/skills.js` (`status: live / soon / hidden`) |
-| Publish a skill | put its source in Pimbo's `anymation/` folder, then `python tools/pack_skills.py` (copies the public parts into `skills/` and zips them into `public/downloads/`) |
+| Publish a skill | put its source in Pimbo's `anymation/` folder, then `python tools/pack_skills.py` (copies the public parts into `skills/` and zips them, with `LICENSE`, into `public/downloads/`). The packer replaces `skills/`, so edit a skill at its source, not here |
 | Colours and layout | `src/styles.css` |
 | Claude and its eyes | `src/media/claude.webp` + `src/claude-rig.json`, made with toy-loops (`stills/claude_pose`, `tools/web_eyes.py`) |
 | Pictures and videos | `src/media/`, imported in the code: the build names them by content, so browsers keep them for a year |
@@ -49,7 +53,11 @@ domain. Live at `skills.pimbo.dev` (through the Cloudflare tunnel to Traefik); t
 (*Strip path* on) answers with a 301 to it, from `server.mjs`. The site expects to be at the root of its domain. The
 container has a health check on `/api/health`.
 
-## Notes
+## License
 
-- Claude and its mascot belong to Anthropic. This is a fan project, not affiliated with Anthropic.
-- The icons are from Nucleo (Pimbo's licence), used inside the site.
+The code and the skills are under the [MIT License](LICENSE). These parts are not covered by it:
+
+- **Claude and its mascot** belong to Anthropic. This is a fan project, not affiliated with Anthropic.
+- **The icons** in `src/components/Icons.jsx` are from Nucleo, used under Pimbo's licence.
+- **The Inter font** in `skills/stage3d-shorts/kit/src/fonts/` is under the SIL Open Font License
+  (`LICENSE_Inter.txt`).
