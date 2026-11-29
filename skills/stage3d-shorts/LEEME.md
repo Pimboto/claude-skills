@@ -1,11 +1,11 @@
 # stage3d: la skill de shorts en 3D
 
-Versión 0.1. Es el motor del clip v5 partido en dos: el **kit** (el look, que un video no puede tocar) y un **plan
-de tomas** por video. Renderiza con la opción A (three.js puro), la que ganó la prueba en tu PC.
+Versión 0.1. El motor está partido en dos: el **kit** (el look, que un video no puede tocar) y un **plan de tomas**
+por video. Renderiza con three.js puro en Chrome o Edge.
 
 ## Probarla en tu PC
 
-Doble clic en `PROBAR.cmd`. Instala tres paquetes dentro de `kit` y hace el clip `pricetag_demo` con tu tarjeta
+En Windows, doble clic en `PROBAR.cmd` (en otro sistema, corre en `kit` los mismos dos comandos que trae). Instala tres paquetes dentro de `kit` y hace el clip `pricetag_demo` con tu tarjeta
 gráfica: revisa el plan, compila, renderiza, codifica con audio y pasa el control de calidad. El video queda en
 `kit\out\pricetag_demo\pricetag_demo.mp4`.
 
@@ -30,7 +30,7 @@ Para verlo moverse con sonido antes de renderizar: abre `kit\dist\<plan>\preview
 |---|---|
 | `SKILL.md` | Las instrucciones que sigue Claude: el paso a paso y las reglas |
 | `kit\src` | El look. No se edita para un video |
-| `kit\plans` | Un plan por video. `pricetag_demo` es el clip v5; `test5` es una prueba de 5 s; `no_trick` es un short completo de 47 s (guion, voz, música, plan y fuentes) |
+| `kit\plans` | Un plan por video. `pricetag_demo` es el clip de ejemplo (10 s); `test5` es una prueba de 5 s |
 | `kit\scripts` | Compilar, renderizar, codificar, control de calidad |
 | `kit\audio` | Efectos de sonido y mezcla |
 | `references` | Biblia de estilo con los números, reglas de cámara, guía del plan, errores conocidos, frames meta |
@@ -39,4 +39,4 @@ Para verlo moverse con sonido antes de renderizar: abre `kit\dist\<plan>\preview
 
 No está probada con un video completo. Faltan tipos de toma que la referencia usa: recorrer una lista, el retroceso
 que revela algo grande, barras y gráficas, varios personajes. La voz, la música y los tiempos de las palabras vienen
-de tu pipeline `v2\v8`.
+de afuera: la skill no los genera.

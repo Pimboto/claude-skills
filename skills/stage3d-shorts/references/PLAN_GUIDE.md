@@ -53,7 +53,7 @@ A station is drawn only around its own shot. You may set `position`, `rotation`,
 | `frame(colour, width, height, radius)` | mesh | Rounded outline: a screen, a phone, a video thumbnail |
 | `die(colour, size)` | mesh | A die of lines; its centre is its origin, so rest it at `y = size / 2` |
 | `playIcon(colour, radius)` | mesh | Circle with a triangle |
-| `tally(colour, height)` | mesh | One hand-drawn group of five strokes. Many of them make a count without a number (see `starts_clean`) |
+| `tally(colour, height)` | mesh | One hand-drawn group of five strokes. Many of them make a count without a number |
 | `guide(colour, length)` | mesh | Dashed line along +x from 0 to `length`: a path between two things. Rotate it with `rotation.y = Math.atan2(-dz, dx)` |
 | `ring(colour)` | mesh | Floor ring; fire it with `pulse` |
 | `pool(colour, width, depth)` | mesh | Coloured light on the floor: `'red'`, `'gold'`, `'goldSoft'` |
@@ -102,8 +102,8 @@ start about 4 frames after that. Rules and typical numbers: `CAMERA_RULES.md`.
 
 `make_audio.py` next to the plan writes `audio.wav`. It uses `kit/audio/sfx.py`: a base track (voice and music) plus
 effects by frame. The base is one finished mix (`Mix(frames, base='premix.wav')`) or separate files laid in with
-`m.track(path, gain_db, skip, at_frame, fade_in)`; `skip` is how you line the music up (in `no_trick` the music comes
-back in exactly on the relief line). One cue per event of the plan: a whoosh per camera move (start it 1 frame before the move; for a
+`m.track(path, gain_db, skip, at_frame, fade_in)`; `skip` is how you line the music up (for example, so the music comes
+back in exactly on a given line). One cue per event of the plan: a whoosh per camera move (start it 1 frame before the move; for a
 whip-pan, 3 frames before), ticks while a number runs, thud plus ding when it lands.
 
 ## Adding a prop to the kit

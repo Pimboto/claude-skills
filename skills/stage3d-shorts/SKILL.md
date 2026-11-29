@@ -22,24 +22,19 @@ proven on a full-length video. Read "What the kit does not have yet" before prom
 
 ## Where the kit lives
 
-This skill is only instructions. The code that draws the video and the reference files are a folder on Pimbo's PC:
-`C:\Users\Pimbo\work\anymation\stage3d\skill` (it holds `kit/`, `references/` and a copy of this file). Every path
-in this skill is relative to that folder.
+The code that draws the video (`kit/`) and the reference files (`references/`) sit next to this file, for example
+in `~/.claude/skills/stage3d-shorts/`. Every path in this skill is relative to that folder.
 
-- The folder `anymation` must be connected to the conversation. If it is not, ask Pimbo to connect it: without the
-  kit no video can be made, and nothing here should be rebuilt from memory.
-- Pimbo does not run scripts by hand. You run them. He gives the topic or the video folder, looks at stills, and
-  approves.
-- The inputs of a video come from his own pipeline: `anymation/v2/v8/<video>/` (`script.json`, `asr_<lang>.json`
-  for the word timings, `premix_<lang>.wav` for voice and music, `events_<lang>.json`).
-- If you can run commands on his PC, work in the folder itself. If you only have a cloud workspace: copy
-  `stage3d/skill` into it (leave out `node_modules`, `out` and `dist`), run `npm install` inside `kit/`, write the
-  plan and render stills there (about 2 s each without a graphics card), show him the stills, then write the
-  finished `kit/plans/<name>/` back into his folder.
-- The final render belongs on his PC: its graphics card is about 20 times faster than a cloud machine. If you cannot
-  run commands there, leave a `.cmd` file in `stage3d/skill` that runs
-  `node scripts\make_video.cjs <name> --gpu --workers=4` from `kit`, ask him to double-click it and to paste what it
-  prints. Read the QA lines before calling the video done.
+- If `kit/` is missing, tell the user to install the whole skill folder. Without the kit no video can be made, and
+  nothing here should be rebuilt from memory.
+- You run the scripts. The user gives the topic and the inputs, looks at stills and approves.
+- The inputs of a video come from outside this skill: the script, a voice and music track (for example
+  `premix.wav`), and a timing for every word (`words.json`, see step 1 below). Ask the user for them.
+- A graphics card makes the final render about 20 times faster than software rendering. Render stills anywhere
+  (about 2 s each without a graphics card); if the machine you work on has no graphics card and the user's does,
+  leave a script that runs `node scripts/make_video.cjs <name> --gpu --workers=4` from `kit` (`PROBAR.cmd` is an
+  example for Windows), ask them to run it and to paste what it prints. Read the QA lines before calling the video
+  done.
 
 ## Rules that are not negotiable
 
@@ -60,7 +55,7 @@ opencv (`pip install numpy opencv-python`); the audio scripts need scipy.
 | Step | What | Command or file |
 |---|---|---|
 | 1 | Script and voice, with a timing for every word | outside this skill; result: `words.json` = `[{ w, t0, t1, line }]`, seconds |
-| 1b | Check every fact of the script on the day, before recording the voice | web search; write `SOURCES.md` next to the plan (example: `plans/no_trick/SOURCES.md`) |
+| 1b | Check every fact of the script on the day, before recording the voice | web search; write `SOURCES.md` next to the plan: each fact, its source link and the date checked |
 | 2 | Break the script into stations: one sentence or idea each | notes at the top of `plan.js` |
 | 3 | Write the plan: build, animate, camera | `kit/plans/<name>/plan.js`; start from `pricetag_demo` |
 | 4 | Audio: base mix plus effects on the events | `kit/plans/<name>/make_audio.py` -> `audio.wav` |
@@ -122,20 +117,19 @@ light), floor ring, dashed ground line, floating specks, theatre spotlight with
 floor pool and shadow, coloured floor pools, halo, rays, sparks, whip-pan with motion blur, captions, a sound library
 (whoosh, tick, ding, thud, clunk, sparkle, fizz) and a mixer that lays a voice file and a music file under them.
 
-Two plans to read: `pricetag_demo` (10 s, two stations, the approved look) and `no_trick` (47 s, five stations, a
-whole short with its voice, music and sources). `starts_clean` (62 s, six stations) is white until a single gold
-payoff, as Pimbo's script rules ask. `avatar` is not a video: it makes stills for a profile picture.
+Two plans to read: `pricetag_demo` (10 s, two stations, the approved look) and `test5` (a 5 s test). Longer
+plans (47 s and 62 s, five and six stations) were made with the kit but are not published.
 
 ## What the kit does not have yet
 
 - A travel along a row of things (for lists), bars and line charts.
 - More than one spotlight in a station: not tried (the specks are lit by at most two spotlights at a time). Several
-  figures in one station do work with one spotlight and the others dimmed (`no_trick`, station 2).
+  figures in one station do work with one spotlight and the others dimmed.
 - Fades or cuts: the only transition is the whip-pan.
 - Close-ups: the camera needs the floor under its subject inside the frame and loses its aim closer than about 2 m.
-  A closer picture is cut out of a wider one (`plans/avatar`).
+  A closer picture is cut out of a wider one.
 - More than the three move kinds, and any camera roll.
-- Voice, music and word timing: they come from outside (Pimbo's `v2/v8` pipeline makes them).
+- Voice, music and word timing: they come from outside the kit.
 
 Each of these has to be built in the kit and tried on a real video before a plan can use it.
 

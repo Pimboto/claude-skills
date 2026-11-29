@@ -1,18 +1,17 @@
 ---
 name: toy-loops
-description: Make seamless looping 3D animations (GIF and MP4), web hero pictures and live web pieces (Claude's eyes following the cursor) in a toy paper-diorama look, built entirely from Python and rendered in Blender, animated with the classic animation principles (anticipation, squash and stretch, follow-through, overshoot). Use it when Pimbo asks for a GIF, a loop, a toy, paper or diorama animation, a Claude animation, a hero picture, eyes that follow the mouse, or the Claude 3D model.
+description: Make seamless looping 3D animations (GIF and MP4), web hero pictures and live web pieces (Claude's eyes following the cursor) in a toy paper-diorama look, built entirely from Python and rendered in Blender, animated with the classic animation principles (anticipation, squash and stretch, follow-through, overshoot). Use it when the user asks for a GIF, a loop, a toy, paper or diorama animation, a Claude animation, a hero picture, eyes that follow the mouse, or the Claude 3D model.
 ---
 
 # toy-loops
 
 Small paper-craft worlds (an island, a campsite, a film set), Claude as the actor, soft warm light and a shallow
 depth of field like a miniature. Every object is built from code and every frame is computed from its number, so a
-loop closes exactly. The look was studied from Pimbo's references in `anymation/3d_ref/style2` with the
-`reference-video-analysis` skill (first pass: `3d_ref/style2/analysis/FIRST_PASS.md`). Those references are private
-study material: copy the craft, never their scenes.
+loop closes exactly. The look was studied from private reference videos with the `reference-video-analysis` skill;
+they are not part of this skill. Copy the craft, never their scenes.
 
 **Status: v1, 2026-11-18.** Pieces made with it and checked:
-- `claude_isla`: approved by Pimbo ("esta épica").
+- `claude_isla`: the approved example.
 - `claude_fogata`: the second loop.
 - `director_hero`: a 2400x1200 web hero picture, made in two colourings.
 - `claude_pose`: the cut-out with live web eyes.
@@ -20,8 +19,8 @@ study material: copy the craft, never their scenes.
 
 ## Where everything lives
 
-The code is a folder on Pimbo's PC: `C:\Users\Pimbo\work\anymation\toy3d\skill`. Every path below is relative to
-its `kit/` folder unless it says otherwise.
+The code is the `kit/` folder next to this file (for example `~/.claude/skills/toy-loops/kit`). Every path below
+is relative to `kit/` unless it says otherwise.
 
 | Path | What it is |
 |---|---|
@@ -38,19 +37,19 @@ its `kit/` folder unless it says otherwise.
 | `tools/claude_glb.py` | The Claude model as a .glb (flat colours, white edges kept), run inside Blender |
 | `out/<name>/` | Output: `frames/`, the files, `sheet.jpg`, `qa.json` |
 
-Finished pieces are copied to `anymation/toy3d/videos/<name>/`; web pieces live in `anymation/toy3d/web/`.
+Finished files stay in `out/<name>/`. Ask the user where they want copies.
 
 Needs:
-- Blender 5.2: Pimbo's portable copy is at `anymation/tools/blender`; elsewhere set `$BLENDER` or put `blender` on the PATH.
+- Blender 5.2: set `$BLENDER` to its path, or put `blender` on the PATH.
 - ffmpeg on the PATH.
 - Python with numpy and Pillow, for the tools.
 
-Pimbo does not run scripts: you run them and show him pictures.
+You run the scripts and show the user pictures. Don't ask them to run commands.
 
 ## Rules that do not bend
 
 1. **Show before building.** Before a new world or character, render 2-3 stills (`--frames ... --scale 0.5`) and
-   let Pimbo choose. Look at every picture yourself before showing it.
+   let the user choose. Look at every picture yourself before showing it.
 2. **`pose(f)` is a pure function of the frame.** No state carried between frames, no random numbers without a
    fixed seed, every periodic motion a whole number of cycles per loop. Effects that cross the loop end use
    `looped()`.
@@ -65,16 +64,16 @@ Pimbo does not run scripts: you run them and show him pictures.
 
 | Step | What | Command (from `kit/`) |
 |---|---|---|
-| 1 | Idea: place, one small story with a beginning and a loop back; 6-9 s | talk to Pimbo |
+| 1 | Idea: place, one small story with a beginning and a loop back; 6-9 s | talk to the user |
 | 2 | Copy the closest scene: `loops/claude_isla` (day, outdoor) or `loops/claude_fogata` (night, props, effects) | |
 | 3 | Build the set, place Claude, light and camera; look at stills | `python tools/make_loop.py <name> --frames 0 --scale 0.5` |
 | 4 | Dope sheet comment, then the Tracks; render the key poses | `python tools/make_loop.py <name> --frames 44,62,66,71,77,81` |
 | 5 | Fast look at the whole loop | `python tools/make_loop.py <name> --preview` (every 8th frame) |
 | 6 | Full render + GIF + MP4 + QA | `python tools/make_loop.py <name>` |
 | 7 | Strips of each action, fix, re-render | see "Strips" below |
-| 8 | Copy the finished files to `anymation/toy3d/videos/<name>/` and send them to Pimbo | |
+| 8 | Show the user the finished files in `out/<name>/` | |
 
-Timings on Pimbo's PC (RX 6800 XT) [M]:
+Timings measured on an AMD RX 6800 XT [M]:
 - **EEVEE:** about 0.7 s per 1080x1080 frame, so a 200-frame loop takes about 2.5 minutes.
 - **Cycles:** about 10 s per frame and looks almost the same. Use it for stills only: `--engine cycles --samples 256`
   takes about 20 s at 2400x1200.
